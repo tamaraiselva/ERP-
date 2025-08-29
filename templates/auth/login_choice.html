@@ -1,0 +1,200 @@
+{% extends 'auth/base_auth.html' %}
+
+{% block title %}Login - ERP System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-primary mb-3">
+                    <i class="fas fa-building me-3"></i>
+                    ERP System
+                </h1>
+                <p class="lead text-muted">Choose your login portal</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Admin Login Card -->
+        <div class="col-lg-5 col-md-6 mb-4">
+            <div class="card h-100 shadow-lg border-danger">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-shield-alt fa-4x text-danger mb-3"></i>
+                        <h3 class="card-title text-danger">Admin Portal</h3>
+                        <p class="text-muted">System administrators and super users</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Full system access
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                User management
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                System configuration
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Reports & analytics
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <a href="{% url 'admin_login' %}" class="btn btn-danger btn-lg w-100">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Admin Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Login Card -->
+        <div class="col-lg-5 col-md-6 mb-4">
+            <div class="card h-100 shadow-lg border-primary">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-users fa-4x text-primary mb-3"></i>
+                        <h3 class="card-title text-primary">Employee Portal</h3>
+                        <p class="text-muted">Employees and managers</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                View assigned projects
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Personal dashboard
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Team collaboration
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Task management
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <a href="{% url 'user_login' %}" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Employee Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <div class="card border-info">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-info">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Need Help?
+                    </h5>
+                    <p class="card-text">
+                        If you're unsure which portal to use or having trouble logging in, 
+                        please contact your system administrator or IT support team.
+                    </p>
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <i class="fas fa-envelope fa-2x text-info mb-2"></i>
+                            <p class="small mb-0">Email Support</p>
+                            <small class="text-muted">support@company.com</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-phone fa-2x text-info mb-2"></i>
+                            <p class="small mb-0">Phone Support</p>
+                            <small class="text-muted">+1 (555) 123-4567</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-clock fa-2x text-info mb-2"></i>
+                            <p class="small mb-0">Support Hours</p>
+                            <small class="text-muted">Mon-Fri 9AM-5PM</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-width: 2px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.display-4 {
+    font-weight: 700;
+}
+
+.fa-4x {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.list-unstyled li {
+    padding: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .card-body {
+        padding: 2rem !important;
+    }
+}
+</style>
+{% endblock %}

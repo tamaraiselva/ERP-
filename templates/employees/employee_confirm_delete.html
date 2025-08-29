@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Employee - ERP System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Confirm Delete
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="avatar-large mx-auto mb-3">
+                        {{ object.user.first_name|first|upper }}{{ object.user.last_name|first|upper }}
+                    </div>
+                    <h5>{{ object.user.get_full_name }}</h5>
+                    <p class="text-muted">{{ object.employee_id }} - {{ object.department.name }}</p>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Warning:</strong> This action cannot be undone. Deleting this employee will:
+                    <ul class="mt-2 mb-0">
+                        <li>Remove the employee from all assigned projects</li>
+                        <li>Delete all employee records and history</li>
+                        <li>This action is permanent and irreversible</li>
+                    </ul>
+                </div>
+
+                <p class="text-center">
+                    Are you sure you want to delete <strong>{{ object.user.get_full_name }}</strong>?
+                </p>
+
+                <form method="post" class="text-center">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'employee_detail' object.pk %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Yes, Delete Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 24px;
+}
+</style>
+{% endblock %}

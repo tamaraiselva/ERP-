@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if user_type == 'manager' %}Manager Dashboard{% else %}Employee Dashboard{% endif %} - ERP System
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-1">
+                                <i class="fas fa-user-circle me-2"></i>
+                                Welcome back, {{ employee.user.get_full_name }}!
+                            </h2>
+                            <p class="mb-0">
+                                <span class="badge bg-light text-primary me-2">{{ employee.get_role_display }}</span>
+                                {{ employee.department.name }} Department • Employee ID: {{ employee.employee_id }}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="text-white-50">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                {{ "now"|date:"F d, Y" }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        {% if user_type == 'manager' %}
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Projects Managed
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ managed_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-project-diagram fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Active Projects
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ active_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-play-circle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Team Members
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ department_employees }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Assigned Projects
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ assigned_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-tasks fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Assigned Projects
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ assigned_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-project-diagram fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Active Projects
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ active_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-play-circle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Completed Projects
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{ completed_projects }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Recent Projects -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-list me-2"></i>
+                        Recent Projects
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_projects %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Status</th>
+                                        <th>Start Date</th>
+                                        {% if user_type == 'manager' %}
+                                            <th>Role</th>
+                                        {% endif %}
+                                        <th>Budget</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for project in recent_projects %}
+                                        <tr>
+                                            <td>
+                                                <div class="fw-bold">{{ project.name }}</div>
+                                                <small class="text-muted">{{ project.description|truncatechars:50 }}</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-{% if project.status == 'active' %}success{% elif project.status == 'completed' %}primary{% elif project.status == 'on_hold' %}warning{% else %}secondary{% endif %}">
+                                                    {{ project.get_status_display }}
+                                                </span>
+                                            </td>
+                                            <td>{{ project.start_date|date:"M d, Y" }}</td>
+                                            {% if user_type == 'manager' %}
+                                                <td>
+                                                    {% if project.manager == employee %}
+                                                        <span class="badge bg-danger">Manager</span>
+                                                    {% else %}
+                                                        <span class="badge bg-info">Assigned</span>
+                                                    {% endif %}
+                                                </td>
+                                            {% endif %}
+                                            <td>${{ project.budget|floatformat:0 }}</td>
+                                            <td>
+                                                <a href="{% url 'project_detail' project.pk %}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i> View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-project-diagram fa-3x text-gray-300 mb-3"></i>
+                            <h5 class="text-gray-500">No Projects Yet</h5>
+                            <p class="text-muted">You haven't been assigned to any projects yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-bolt me-2"></i>
+                        Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'project_list' %}" class="btn btn-outline-primary btn-block">
+                                <i class="fas fa-project-diagram me-2"></i>
+                                View All Projects
+                            </a>
+                        </div>
+                        {% if user_type == 'manager' %}
+                            <div class="col-md-3 mb-3">
+                                <a href="{% url 'project_create' %}" class="btn btn-outline-success btn-block">
+                                    <i class="fas fa-plus me-2"></i>
+                                    Create Project
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="{% url 'employee_list' %}" class="btn btn-outline-info btn-block">
+                                    <i class="fas fa-users me-2"></i>
+                                    View Team
+                                </a>
+                            </div>
+                        {% endif %}
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-block">
+                                <i class="fas fa-sign-out-alt me-2"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+.border-left-warning {
+    border-left: 0.25rem solid #f6c23e !important;
+}
+.text-xs {
+    font-size: 0.7rem;
+}
+.shadow {
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+}
+.btn-block {
+    width: 100%;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.name }} - Department Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>
+                    <i class="fas fa-sitemap"></i>
+                    {{ object.name }}
+                </h4>
+                <div class="btn-group">
+                    <a href="{% url 'department_update' object.pk %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'department_delete' object.pk %}" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Department Information</h6>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>Name:</th>
+                                <td>{{ object.name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Description:</th>
+                                <td>{{ object.description|default:"No description provided" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Created:</th>
+                                <td>{{ object.created_at|date:"F d, Y" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Last Updated:</th>
+                                <td>{{ object.updated_at|date:"F d, Y" }}</td>
+                            </tr>
+                        </table>
+
+                        <div class="mt-4">
+                            <h6>Statistics</h6>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="border-end">
+                                        <h4 class="text-primary mb-0">{{ object.employees.count }}</h4>
+                                        <small class="text-muted">Total Employees</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-success mb-0">{{ object.employees.filter.is_active.count }}</h4>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6><i class="fas fa-users"></i> Department Employees</h6>
+                            <a href="{% url 'employee_create' %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-plus"></i> Add Employee
+                            </a>
+                        </div>
+                        
+                        {% if object.employees.all %}
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Employee</th>
+                                            <th>Role</th>
+                                            <th>Hire Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for employee in object.employees.all %}
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-circle me-2">
+                                                            {{ employee.user.first_name|first|upper }}{{ employee.user.last_name|first|upper }}
+                                                        </div>
+                                                        <div>
+                                                            <div>{{ employee.user.get_full_name }}</div>
+                                                            <small class="text-muted">{{ employee.employee_id }}</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-secondary">{{ employee.get_role_display }}</span>
+                                                </td>
+                                                <td>{{ employee.hire_date }}</td>
+                                                <td>
+                                                    {% if employee.is_active %}
+                                                        <span class="badge bg-success">Active</span>
+                                                    {% else %}
+                                                        <span class="badge bg-danger">Inactive</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    <a href="{% url 'employee_detail' employee.pk %}" class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-users fa-2x text-muted mb-3"></i>
+                                <p class="text-muted">No employees in this department yet.</p>
+                                <a href="{% url 'employee_create' %}" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add First Employee
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'department_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+</style>
+{% endblock %}

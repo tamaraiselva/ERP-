@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Add New Employee - ERP System
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>
+                    <i class="fas fa-user-plus"></i>
+                    Add New Employee
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <h6>Please correct the following errors:</h6>
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <div>{{ field }}: {{ error }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% if form.non_field_errors %}
+                                {% for error in form.non_field_errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <!-- User Information Section -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-user"></i>
+                                User Account Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.username.id_for_label }}" class="form-label">Username *</label>
+                                    {{ form.username }}
+                                    {% if form.username.help_text %}
+                                        <div class="form-text">{{ form.username.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">Email *</label>
+                                    {{ form.email }}
+                                    {% if form.email.help_text %}
+                                        <div class="form-text">{{ form.email.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.first_name.id_for_label }}" class="form-label">First Name *</label>
+                                    {{ form.first_name }}
+                                    {% if form.first_name.help_text %}
+                                        <div class="form-text">{{ form.first_name.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.last_name.id_for_label }}" class="form-label">Last Name *</label>
+                                    {{ form.last_name }}
+                                    {% if form.last_name.help_text %}
+                                        <div class="form-text">{{ form.last_name.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.password.id_for_label }}" class="form-label">Password *</label>
+                                    {{ form.password }}
+                                    {% if form.password.help_text %}
+                                        <div class="form-text">{{ form.password.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.confirm_password.id_for_label }}" class="form-label">Confirm Password *</label>
+                                    {{ form.confirm_password }}
+                                    {% if form.confirm_password.help_text %}
+                                        <div class="form-text">{{ form.confirm_password.help_text }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Information Section -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-id-card"></i>
+                                Employee Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.employee_id.id_for_label }}" class="form-label">Employee ID *</label>
+                                    {{ form.employee_id }}
+                                    <div class="form-text">Unique identifier for the employee</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.department.id_for_label }}" class="form-label">Department *</label>
+                                    {{ form.department }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.role.id_for_label }}" class="form-label">Role *</label>
+                                    {{ form.role }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.salary.id_for_label }}" class="form-label">Salary *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        {{ form.salary }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.hire_date.id_for_label }}" class="form-label">Hire Date *</label>
+                                    <div class="input-group">
+                                        {{ form.hire_date }}
+                                        <span class="input-group-text">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </span>
+                                    </div>
+                                    <div class="form-text">Click to open calendar picker</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.phone.id_for_label }}" class="form-label">Phone</label>
+                                    {{ form.phone }}
+                                    <div class="form-text">Optional contact number</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <label for="{{ form.address.id_for_label }}" class="form-label">Address</label>
+                                    {{ form.address }}
+                                    <div class="form-text">Optional residential address</div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check mt-4">
+                                        {{ form.is_active }}
+                                        <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                                            Active Employee
+                                        </label>
+                                        <div class="form-text">Check if employee is currently active</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Create Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-generate employee ID suggestion
+    const employeeIdField = document.getElementById('{{ form.employee_id.id_for_label }}');
+    const firstNameField = document.getElementById('{{ form.first_name.id_for_label }}');
+    const lastNameField = document.getElementById('{{ form.last_name.id_for_label }}');
+    
+    function generateEmployeeId() {
+        const firstName = firstNameField.value.trim();
+        const lastName = lastNameField.value.trim();
+        
+        if (firstName && lastName && !employeeIdField.value) {
+            const randomNum = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            const suggestion = `EMP${randomNum}`;
+            employeeIdField.value = suggestion;
+        }
+    }
+    
+    firstNameField.addEventListener('blur', generateEmployeeId);
+    lastNameField.addEventListener('blur', generateEmployeeId);
+    
+    // Username suggestion
+    const usernameField = document.getElementById('{{ form.username.id_for_label }}');
+    
+    function generateUsername() {
+        const firstName = firstNameField.value.trim().toLowerCase();
+        const lastName = lastNameField.value.trim().toLowerCase();
+        
+        if (firstName && lastName && !usernameField.value) {
+            const suggestion = `${firstName}.${lastName}`;
+            usernameField.value = suggestion;
+        }
+    }
+    
+    firstNameField.addEventListener('blur', generateUsername);
+    lastNameField.addEventListener('blur', generateUsername);
+});
+</script>
+{% endblock %}

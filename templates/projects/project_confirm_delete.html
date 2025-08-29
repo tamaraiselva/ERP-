@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Project - ERP System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Confirm Delete
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="fas fa-project-diagram fa-3x text-danger mb-3"></i>
+                    <h5>{{ object.name }}</h5>
+                    <p class="text-muted">
+                        Manager: {{ object.manager.user.get_full_name }}<br>
+                        Team: {{ object.assigned_employees.count }} members<br>
+                        Budget: ${{ object.budget|floatformat:2 }}
+                    </p>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Warning:</strong> This action cannot be undone. Deleting this project will:
+                    <ul class="mt-2 mb-0">
+                        <li>Remove all team member assignments</li>
+                        <li>Delete all project records and history</li>
+                        <li>This action is permanent and irreversible</li>
+                    </ul>
+                </div>
+
+                {% if object.assigned_employees.exists %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> This project has {{ object.assigned_employees.count }} team member(s) assigned. They will be unassigned from this project.
+                    </div>
+                {% endif %}
+
+                <p class="text-center">
+                    Are you sure you want to delete the project <strong>{{ object.name }}</strong>?
+                </p>
+
+                <form method="post" class="text-center">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'project_detail' object.pk %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Yes, Delete Project
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

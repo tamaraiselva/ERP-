@@ -1,0 +1,506 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if object %}Edit Project{% else %}Add Project{% endif %} - ERP System
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>
+                    <i class="fas fa-project-diagram"></i>
+                    {% if object %}Edit Project{% else %}Add New Project{% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <h6>Please correct the following errors:</h6>
+                        {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                        <div>{{ field }}: {{ error }}</div>
+                        {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">Project Name *</label>
+                        {{ form.name }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">Description *</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.status.id_for_label }}" class="form-label">Status *</label>
+                            {{ form.status }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.manager.id_for_label }}" class="form-label">Project Manager *</label>
+                            {{ form.manager }}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.start_date.id_for_label }}" class="form-label">Start Date *</label>
+                            <div class="input-group">
+                                {{ form.start_date }}
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                            </div>
+                            <div class="form-text">Click to open calendar picker</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.end_date.id_for_label }}" class="form-label">End Date</label>
+                            <div class="input-group">
+                                {{ form.end_date }}
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                            </div>
+                            <div class="form-text">Optional - Click to open calendar picker</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.budget.id_for_label }}" class="form-label">Budget *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            {{ form.budget }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Assigned Employees</label>
+                        <div class="card">
+                            <div class="card-header py-2">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <label for="{{ form.department_filter.id_for_label }}"
+                                            class="form-label mb-1 small">Filter by Department:</label>
+                                        {{ form.department_filter }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label mb-1 small">Search:</label>
+                                        <input type="text" id="employee-search" class="form-control form-control-sm"
+                                            placeholder="Search employees by name...">
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <label class="form-label mb-1 small">&nbsp;</label>
+                                        <div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                                id="select-all-employees">
+                                                <i class="fas fa-check-square"></i> Select All
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                id="clear-all-employees">
+                                                <i class="fas fa-square"></i> Clear All
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-0" style="max-height: 300px; overflow-y: auto;">
+                                <div id="employee-list">
+                                    {% for employee in form.assigned_employees.field.queryset %}
+                                    <div class="employee-item p-3 border-bottom"
+                                        data-employee-name="{{ employee.user.get_full_name|lower }}"
+                                        data-department="{{ employee.department.name|lower }}">
+                                        <div class="form-check">
+                                            <input class="form-check-input employee-checkbox" type="checkbox"
+                                                name="assigned_employees" value="{{ employee.id }}"
+                                                id="employee_{{ employee.id }}"
+                                                {% if employee in form.assigned_employees.value %}checked{% endif %}>
+                                            <label class="form-check-label w-100" for="employee_{{ employee.id }}">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-circle me-3">
+                                                        {{ employee.user.first_name|first|upper }}{{
+                                                        employee.user.last_name|first|upper }}
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <div class="fw-semibold">{{ employee.user.get_full_name }}</div>
+                                                        <small class="text-muted">
+                                                            {{ employee.employee_id }} • {{ employee.department.name }}
+                                                            • {{ employee.get_role_display }}
+                                                        </small>
+                                                    </div>
+                                                    <div class="text-end">
+                                                        <span class="badge bg-{{ employee.role }}">{{
+                                                            employee.get_role_display }}</span>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <div class="p-3 text-center text-muted">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <p>No employees available</p>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="card-footer py-2">
+                                <small class="text-muted">
+                                    <span id="selected-count">0</span> employee(s) selected
+                                </small>
+                            </div>
+                        </div>
+                        <div class="form-text">Select team members for this project. Use the search box to quickly find
+                            employees.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'project_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            {% if object %}Update Project{% else %}Create Project{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-control,
+    .form-select {
+        border-radius: 0.375rem;
+    }
+
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    /* Enhanced date input styling */
+    input[type="date"] {
+        position: relative;
+        cursor: pointer;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .input-group .form-control[type="date"] {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    /* Employee selection styling */
+    .employee-item {
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+    }
+
+    .employee-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .employee-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .avatar-circle {
+        width: 40px;
+        height: 40px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .form-check-label {
+        cursor: pointer;
+    }
+
+    .employee-item.hidden {
+        display: none;
+    }
+
+    .badge.bg-admin {
+        background-color: #dc3545 !important;
+    }
+
+    .badge.bg-manager {
+        background-color: #fd7e14 !important;
+    }
+
+    .badge.bg-employee {
+        background-color: #6c757d !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Enhance date inputs
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+
+        dateInputs.forEach(function (input) {
+            // Add click handler to the input group icon
+            const inputGroup = input.closest('.input-group');
+            if (inputGroup) {
+                const icon = inputGroup.querySelector('.input-group-text');
+                if (icon) {
+                    icon.addEventListener('click', function () {
+                        input.showPicker();
+                    });
+                    icon.style.cursor = 'pointer';
+                }
+            }
+
+            // Add focus styling
+            input.addEventListener('focus', function () {
+                this.style.borderColor = '#86b7fe';
+                this.style.boxShadow = '0 0 0 0.25rem rgba(13, 110, 253, 0.25)';
+            });
+
+            input.addEventListener('blur', function () {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Validate end date is after start date
+        const startDateInput = document.querySelector('input[name="start_date"]');
+        const endDateInput = document.querySelector('input[name="end_date"]');
+
+        if (startDateInput && endDateInput) {
+            startDateInput.addEventListener('change', function () {
+                if (this.value) {
+                    endDateInput.setAttribute('min', this.value);
+                    if (endDateInput.value && endDateInput.value < this.value) {
+                        endDateInput.value = '';
+                    }
+                }
+            });
+
+            endDateInput.addEventListener('change', function () {
+                if (startDateInput.value && this.value && this.value < startDateInput.value) {
+                    alert('End date cannot be before start date');
+                    this.value = '';
+                }
+            });
+        }
+
+        // Enhanced Employee Selection Functionality
+        let employeeCheckboxes = document.querySelectorAll('.employee-checkbox');
+        const selectedCountElement = document.getElementById('selected-count');
+        const searchInput = document.getElementById('employee-search');
+        const selectAllBtn = document.getElementById('select-all-employees');
+        const clearAllBtn = document.getElementById('clear-all-employees');
+        const departmentFilter = document.getElementById('department-filter');
+        const employeeListContainer = document.getElementById('employee-list');
+        let employeeItems = document.querySelectorAll('.employee-item');
+        let selectedEmployees = new Set();
+
+        // Store initially selected employees
+        document.querySelectorAll('.employee-checkbox:checked').forEach(function (checkbox) {
+            selectedEmployees.add(parseInt(checkbox.value));
+        });
+
+        // Update selected count
+        function updateSelectedCount() {
+            const checkedBoxes = document.querySelectorAll('.employee-checkbox:checked');
+            selectedCountElement.textContent = checkedBoxes.length;
+        }
+
+        // Initialize count
+        updateSelectedCount();
+
+        // Function to render employees
+        function renderEmployees(employees) {
+            employeeListContainer.innerHTML = '';
+
+            if (employees.length === 0) {
+                employeeListContainer.innerHTML = `
+                <div class="p-3 text-center text-muted">
+                    <i class="fas fa-users fa-2x mb-2"></i>
+                    <p>No employees found</p>
+                </div>
+            `;
+                return;
+            }
+
+            employees.forEach(function (employee) {
+                const isSelected = selectedEmployees.has(employee.id);
+                const employeeHtml = `
+                <div class="employee-item p-3 border-bottom" data-employee-name="${employee.name.toLowerCase()}" data-department="${employee.department.toLowerCase()}">
+                    <div class="form-check">
+                        <input class="form-check-input employee-checkbox" type="checkbox" 
+                               name="assigned_employees" value="${employee.id}" 
+                               id="employee_${employee.id}"
+                               ${isSelected ? 'checked' : ''}>
+                        <label class="form-check-label w-100" for="employee_${employee.id}">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle me-3">
+                                    ${employee.initials}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">${employee.name}</div>
+                                    <small class="text-muted">
+                                        ${employee.employee_id} • ${employee.department} • ${employee.role}
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-${employee.role_class}">${employee.role}</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            `;
+                employeeListContainer.insertAdjacentHTML('beforeend', employeeHtml);
+            });
+
+            // Re-attach event listeners
+            attachEmployeeEventListeners();
+            updateSelectedCount();
+        }
+
+        // Function to attach event listeners to employee items
+        function attachEmployeeEventListeners() {
+            employeeCheckboxes = document.querySelectorAll('.employee-checkbox');
+            employeeItems = document.querySelectorAll('.employee-item');
+
+            employeeCheckboxes.forEach(function (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    const employeeId = parseInt(this.value);
+                    if (this.checked) {
+                        selectedEmployees.add(employeeId);
+                    } else {
+                        selectedEmployees.delete(employeeId);
+                    }
+                    updateSelectedCount();
+                });
+
+                // Make the entire item clickable
+                const item = checkbox.closest('.employee-item');
+                item.addEventListener('click', function (e) {
+                    if (e.target !== checkbox && e.target.tagName !== 'LABEL') {
+                        checkbox.checked = !checkbox.checked;
+                        const employeeId = parseInt(checkbox.value);
+                        if (checkbox.checked) {
+                            selectedEmployees.add(employeeId);
+                        } else {
+                            selectedEmployees.delete(employeeId);
+                        }
+                        updateSelectedCount();
+                    }
+                });
+            });
+        }
+
+        // Load employees by department
+        function loadEmployeesByDepartment(departmentId = '') {
+            const url = new URL('{% url "employees_by_department" %}', window.location.origin);
+            if (departmentId) {
+                url.searchParams.append('department_id', departmentId);
+            }
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    renderEmployees(data.employees);
+                })
+                .catch(error => {
+                    console.error('Error loading employees:', error);
+                    employeeListContainer.innerHTML = `
+                    <div class="p-3 text-center text-danger">
+                        <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                        <p>Error loading employees. Please try again.</p>
+                    </div>
+                `;
+                });
+        }
+
+        // Department filter change handler
+        departmentFilter.addEventListener('change', function () {
+            const departmentId = this.value;
+            loadEmployeesByDepartment(departmentId);
+            // Clear search when department changes
+            searchInput.value = '';
+        });
+
+        // Attach initial event listeners
+        attachEmployeeEventListeners();
+
+        // Search functionality
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase().trim();
+
+            employeeItems.forEach(function (item) {
+                const employeeName = item.getAttribute('data-employee-name');
+
+                if (employeeName.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+
+        // Select all visible employees
+        selectAllBtn.addEventListener('click', function () {
+            const visibleCheckboxes = document.querySelectorAll('.employee-item:not(.hidden) .employee-checkbox');
+            visibleCheckboxes.forEach(function (checkbox) {
+                checkbox.checked = true;
+                selectedEmployees.add(parseInt(checkbox.value));
+            });
+            updateSelectedCount();
+        });
+
+        // Clear all selections
+        clearAllBtn.addEventListener('click', function () {
+            employeeCheckboxes.forEach(function (checkbox) {
+                checkbox.checked = false;
+                selectedEmployees.delete(parseInt(checkbox.value));
+            });
+            updateSelectedCount();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            // Ctrl+A to select all visible employees
+            if (e.ctrlKey && e.key === 'a' && searchInput === document.activeElement) {
+                e.preventDefault();
+                selectAllBtn.click();
+            }
+            // Escape to clear search
+            if (e.key === 'Escape' && searchInput === document.activeElement) {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.name }} - Project Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>
+                    <i class="fas fa-project-diagram"></i>
+                    {{ object.name }}
+                </h4>
+                <div class="btn-group">
+                    <a href="{% url 'project_update' object.pk %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'project_delete' object.pk %}" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Project Information</h6>
+                        <table class="table table-borderless">
+                            <tr>
+                                <th>Status:</th>
+                                <td>
+                                    {% if object.status == 'planning' %}
+                                        <span class="badge bg-secondary">{{ object.get_status_display }}</span>
+                                    {% elif object.status == 'active' %}
+                                        <span class="badge bg-success">{{ object.get_status_display }}</span>
+                                    {% elif object.status == 'on_hold' %}
+                                        <span class="badge bg-warning">{{ object.get_status_display }}</span>
+                                    {% elif object.status == 'completed' %}
+                                        <span class="badge bg-primary">{{ object.get_status_display }}</span>
+                                    {% elif object.status == 'cancelled' %}
+                                        <span class="badge bg-danger">{{ object.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Manager:</th>
+                                <td>
+                                    <a href="{% url 'employee_detail' object.manager.pk %}" class="text-decoration-none">
+                                        {{ object.manager.user.get_full_name }}
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Start Date:</th>
+                                <td>{{ object.start_date }}</td>
+                            </tr>
+                            <tr>
+                                <th>End Date:</th>
+                                <td>{{ object.end_date|default:"Not set" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Budget:</th>
+                                <td>${{ object.budget|floatformat:2 }}</td>
+                            </tr>
+                            <tr>
+                                <th>Team Size:</th>
+                                <td>{{ object.assigned_employees.count }} members</td>
+                            </tr>
+                            <tr>
+                                <th>Created:</th>
+                                <td>{{ object.created_at|date:"F d, Y" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-8">
+                        <h6>Description</h6>
+                        <p class="mb-4">{{ object.description }}</p>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6><i class="fas fa-users"></i> Team Members</h6>
+                            <a href="{% url 'project_update' object.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-user-plus"></i> Manage Team
+                            </a>
+                        </div>
+                        
+                        {% if object.assigned_employees.all %}
+                            <div class="row">
+                                {% for employee in object.assigned_employees.all %}
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card card-sm">
+                                            <div class="card-body p-3">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-circle me-3">
+                                                        {{ employee.user.first_name|first|upper }}{{ employee.user.last_name|first|upper }}
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1">
+                                                            <a href="{% url 'employee_detail' employee.pk %}" class="text-decoration-none">
+                                                                {{ employee.user.get_full_name }}
+                                                            </a>
+                                                        </h6>
+                                                        <small class="text-muted">{{ employee.get_role_display }} - {{ employee.department.name }}</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-users fa-2x text-muted mb-3"></i>
+                                <p class="text-muted">No team members assigned yet.</p>
+                                <a href="{% url 'project_update' object.pk %}" class="btn btn-primary">
+                                    <i class="fas fa-user-plus"></i> Assign Team Members
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'project_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+.card-sm {
+    border: 1px solid #e9ecef;
+}
+</style>
+{% endblock %}
